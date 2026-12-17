@@ -1,0 +1,1043 @@
+:root {
+  /* لوحة ألوان iOS Liquid Glass الشفافة */
+  --ink-primary: #0f172a;
+  --ink-secondary: #1e293b;
+  --ink-muted: #334155;
+  --ios-blue: #007aff;
+  --ios-cyan: #0ea5e9;
+  --ios-indigo: #4f46e5;
+  --glass-surface: rgba(255, 255, 255, 0.22);
+  --glass-surface-strong: rgba(255, 255, 255, 0.42);
+  --glass-pill: rgba(255, 255, 255, 0.36);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-subtle: rgba(255, 255, 255, 0.48);
+  --glass-shadow:
+    0 24px 56px rgba(15, 23, 42, 0.14),
+    0 4px 16px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.22);
+  --glass-blur: blur(18px) saturate(165%);
+  --radius-xl: 34px;
+  --radius-lg: 26px;
+  --radius-md: 20px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 18%, #bae6fd 0%, transparent 45%),
+    radial-gradient(circle at 86% 22%, #ddd6fe 0%, transparent 42%),
+    radial-gradient(circle at 52% 85%, #a7f3d0 0%, transparent 48%),
+    radial-gradient(circle at 18% 78%, #bfdbfe 0%, transparent 44%),
+    linear-gradient(145deg, #e0f2fe 0%, #eef2ff 45%, #ecfeff 75%, #e2e8f0 100%);
+  background-size: 200% 200%;
+  animation: iosAurora 20s ease-in-out infinite alternate;
+}
+
+@keyframes iosAurora {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 45%; }
+  100% { background-position: 35% 100%; }
+}
+
+/* صورة خلفية واضحة وشبه شفافة (ضع صورتك باسم photo.jpg في نفس المجلد) */
+.bg-photo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("photo.jpg"); /* غيّر الاسم هنا لو صورتك بصيغة png أو باسم تاني */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.85; /* واضحة جداً كخلفية شفافة: غيّرها لـ 0.95 لو عايزها كاملة أو 0.65 لو أخف */
+  filter: contrast(1.04) saturate(1.06);
+}
+
+/* كرات إضاءة ناعمة تعطي انعكاس Liquid Glass الحقيقي */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(78px);
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbDrift 22s ease-in-out infinite alternate;
+}
+
+.bg-orb.orb-1 {
+  width: clamp(260px, 44vw, 520px);
+  height: clamp(260px, 44vw, 520px);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.65) 0%, transparent 70%);
+  top: -12%;
+  right: -8%;
+}
+
+.bg-orb.orb-2 {
+  width: clamp(280px, 48vw, 560px);
+  height: clamp(280px, 48vw, 560px);
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.55) 0%, transparent 70%);
+  bottom: -14%;
+  left: -10%;
+  animation-delay: -6s;
+}
+
+.bg-orb.orb-3 {
+  width: clamp(220px, 36vw, 420px);
+  height: clamp(220px, 36vw, 420px);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.42) 0%, transparent 72%);
+  top: 44%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: -11s;
+}
+
+@keyframes orbDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(26px, -22px) scale(1.07); }
+  100% { transform: translate(-20px, 24px) scale(0.95); }
+}
+
+/* طبقة العناصر والفقاعات الزجاجية الطافية */
+#floatingSpace {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.glass-bubble {
+  position: absolute;
+  bottom: -14vh;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.14) 68%, rgba(56, 189, 248, 0.16));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.8), 0 8px 20px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: floatUp linear infinite;
+  will-change: transform, opacity;
+}
+
+.space-item {
+  position: absolute;
+  bottom: -12vh;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.12));
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.84);
+    opacity: 0;
+  }
+  12% { opacity: var(--item-opacity, 0.72); }
+  50% {
+    transform: translate3d(var(--drift-x, 28px), -58vh, 0) rotate(10deg) scale(1.04);
+    opacity: var(--item-opacity, 0.72);
+  }
+  88% { opacity: var(--item-opacity, 0.65); }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 28px) * -0.7), -122vh, 0) rotate(-10deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.twinkle-star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 0 18px rgba(56, 189, 248, 0.5);
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.65); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+/* كانفاس الاحتفال */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* زر تشغيل وإيقاف الصوت بنمط Dynamic Pill / iOS Glass */
+.audio-btn {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-pill);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ink-primary);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.audio-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.audio-btn:active {
+  transform: scale(0.95);
+}
+
+.audio-btn.is-playing {
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(255, 255, 255, 0.95);
+  color: var(--ios-blue);
+  animation: iosPillPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes iosPillPulse {
+  0%, 100% { box-shadow: 0 10px 26px rgba(0, 122, 255, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.95); }
+  50% { box-shadow: 0 12px 34px rgba(0, 122, 255, 0.3), 0 0 0 6px rgba(255, 255, 255, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.95); }
+}
+
+.audio-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* إشعار شفاف بنمط iOS Banner */
+.toast {
+  position: fixed;
+  top: 74px;
+  left: 18px;
+  z-index: 90;
+  max-width: min(310px, calc(100vw - 36px));
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* الهيدر الرئيسي */
+.site-header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: clamp(72px, 9vh, 88px) 20px 14px;
+}
+
+.header-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-pill);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.88);
+}
+
+.site-title {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  font-size: clamp(2rem, 5.6vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.72);
+  letter-spacing: -0.3px;
+}
+
+.title-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+.title-divider span.line {
+  width: clamp(48px, 12vw, 96px);
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.28), transparent);
+}
+
+/* الحاوية العامة */
+.page-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 18px 68px;
+}
+
+/* بطاقة Liquid Glass الأساسية */
+.glass-card {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    rgba(255, 255, 255, 0.0) 68%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  pointer-events: none;
+}
+
+.glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* أزرار iOS Liquid Glass الموحدة */
+.ios-primary-btn {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(224, 242, 254, 0.68) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: var(--ink-primary);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, opacity 0.38s ease;
+}
+
+.ios-primary-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 16px 32px rgba(0, 122, 255, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+
+.ios-primary-btn:active {
+  transform: scale(0.96);
+}
+
+/* شاشة الأسئلة التفاعلية */
+.quiz-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100dvh - 235px);
+  padding: 14px 0 28px;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quiz-screen.fade-out {
+  opacity: 0;
+  transform: scale(1.04) translateY(-16px);
+  pointer-events: none;
+}
+
+.quiz-card {
+  width: 100%;
+  max-width: 530px;
+  padding: clamp(32px, 5vw, 48px) clamp(22px, 5vw, 40px);
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.quiz-card.step-swap {
+  opacity: 0;
+  transform: scale(0.96) translateY(10px);
+}
+
+.quiz-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  color: var(--ios-blue);
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.lock-emblem {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 18px;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.15rem;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 14px 28px rgba(15, 23, 42, 0.1),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95);
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.quiz-question {
+  font-family: 'Cairo', sans-serif;
+  font-size: clamp(1.38rem, 3.8vw, 1.82rem);
+  font-weight: 800;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  margin-bottom: 24px;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 92px;
+  position: relative;
+}
+
+.quiz-yes-btn {
+  width: 100%;
+  max-width: 390px;
+  min-height: 54px;
+  padding: 12px 26px;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  position: relative;
+  z-index: 2;
+}
+
+.quiz-yes-btn.is-hidden-btn {
+  opacity: 0;
+  transform: scale(0.86) translateY(10px);
+  pointer-events: none;
+  position: absolute;
+}
+
+.quiz-no-btn {
+  min-width: 185px;
+  min-height: 52px;
+  padding: 12px 28px;
+  font-size: 1.02rem;
+  user-select: none;
+  touch-action: manipulation;
+  transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1), top 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s ease, opacity 0.32s ease;
+}
+
+.quiz-no-btn.is-fleeing {
+  position: fixed;
+  z-index: 95;
+  margin: 0;
+}
+
+.quiz-no-btn.is-gone {
+  opacity: 0;
+  transform: scale(0.4) rotate(10deg);
+  pointer-events: none;
+}
+
+.quiz-tease {
+  min-height: 26px;
+  margin-top: 16px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.quiz-tease.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* شاشة القفل */
+.lock-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100dvh - 235px);
+  padding: 14px 0 28px;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lock-screen.is-hidden {
+  display: none;
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+}
+
+.lock-screen.fade-out {
+  opacity: 0;
+  transform: scale(1.04) translateY(-18px);
+  pointer-events: none;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 480px;
+  padding: clamp(30px, 5vw, 44px) clamp(22px, 5vw, 38px);
+  text-align: center;
+}
+
+.lock-card.shake {
+  animation: gentleShake 0.46s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-10px); }
+  36% { transform: translateX(9px); }
+  54% { transform: translateX(-7px); }
+  72% { transform: translateX(5px); }
+  90% { transform: translateX(-2px); }
+}
+
+.lock-welcome-title {
+  font-size: clamp(1.48rem, 3.8vw, 1.88rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 10px;
+}
+
+.lock-welcome-text {
+  font-size: clamp(0.96rem, 2.5vw, 1.04rem);
+  line-height: 1.85;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input {
+  width: 100%;
+  height: 54px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.46);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink-primary);
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  padding: 0 50px 0 22px;
+  text-align: center;
+  direction: ltr;
+  outline: none;
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.password-input::placeholder {
+  color: rgba(51, 65, 85, 0.62);
+  direction: rtl;
+}
+
+.password-input:focus {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: var(--ios-blue);
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.16);
+}
+
+.password-input.is-error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18);
+}
+
+.toggle-eye {
+  position: absolute;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.toggle-eye:hover {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.enter-btn {
+  height: 54px;
+  padding: 0 26px;
+  font-size: 1.08rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.error-msg {
+  min-height: 26px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #dc2626;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.error-msg.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hint-toggle {
+  margin-top: 6px;
+  background: none;
+  border: none;
+  color: var(--ios-blue);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.hint-toggle:hover {
+  opacity: 1;
+}
+
+.hint-box {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.44);
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: none;
+  border: 1px dashed rgba(0, 122, 255, 0.38);
+}
+
+.hint-box.open {
+  display: block;
+  animation: fadeUp 0.35s ease;
+}
+
+/* الصفحة الداخلية */
+.love-content {
+  display: none;
+  opacity: 0;
+  transform: scale(0.95) translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.love-content.visible {
+  display: block;
+}
+
+.love-content.zoom-in {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.hero-letter {
+  padding: clamp(28px, 5vw, 50px) clamp(22px, 5vw, 48px);
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  color: var(--ios-blue);
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92);
+}
+
+.hero-letter h2 {
+  font-size: clamp(1.58rem, 4vw, 2.28rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 18px;
+  line-height: 1.45;
+}
+
+.letter-paragraphs {
+  max-width: 730px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.letter-paragraphs p {
+  font-size: clamp(1.02rem, 2.4vw, 1.15rem);
+  line-height: 2;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.signature-wrap {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.18);
+  font-size: clamp(1.16rem, 2.6vw, 1.42rem);
+  font-weight: 800;
+  color: var(--ios-blue);
+}
+
+.section-heading {
+  text-align: center;
+  font-size: clamp(1.42rem, 3.4vw, 1.92rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-top: 4px;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.72);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 18px;
+}
+
+.reason-card {
+  padding: 26px 22px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.reason-card:hover {
+  transform: translateY(-6px);
+  background: var(--glass-surface-strong);
+  box-shadow:
+    0 26px 52px rgba(15, 23, 42, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+}
+
+.reason-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+}
+
+.reason-card h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.reason-card p {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.promises-card {
+  padding: clamp(26px, 4vw, 40px) clamp(20px, 4vw, 38px);
+}
+
+.promises-card h3 {
+  text-align: center;
+  font-size: clamp(1.36rem, 3.2vw, 1.82rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 18px;
+}
+
+.promise-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.promise-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.promise-item .p-dot {
+  flex-shrink: 0;
+  font-size: 1.18rem;
+  margin-top: 2px;
+}
+
+.interactive-card {
+  padding: clamp(26px, 4vw, 38px) 22px;
+  text-align: center;
+}
+
+.love-note-display {
+  min-height: 78px;
+  max-width: 650px;
+  margin: 0 auto 20px;
+  padding: 16px 22px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.75;
+  color: var(--ink-primary);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+.love-note-display.swap {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.secondary-btn {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink-primary);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.secondary-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.secondary-btn:active {
+  transform: scale(0.96);
+}
+
+.site-footer {
+  text-align: center;
+  margin-top: 8px;
+  padding: 18px 12px 6px;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.relock-btn {
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-pill);
+  padding: 8px 20px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.relock-btn:hover {
+  background: rgba(255, 255, 255, 0.68);
+  transform: translateY(-1px);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+  .audio-btn {
+    top: 14px;
+    left: 14px;
+    height: 42px;
+    padding: 0 14px;
+    font-size: 0.82rem;
+  }
+
+  .toast {
+    top: 64px;
+    left: 14px;
+  }
+
+  .site-header {
+    padding-top: 70px;
+  }
+
+  .glass-card {
+    border-radius: 26px;
+  }
+
+  .password-input {
+    font-size: 0.98rem;
+    height: 52px;
+  }
+
+  .enter-btn {
+    height: 52px;
+    font-size: 1.02rem;
+  }
+
+  .cards-grid,
+  .promise-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .bg-orb, .space-item, .glass-bubble, .twinkle-star, .lock-emblem, .audio-btn.is-playing {
+    animation: none !important;
+  }
+}

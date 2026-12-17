@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>لأجدع صاحب في الدنيا</title>
+
+  <!-- خط عربي عصري ونظيف متناسق مع ستايل iOS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- صورة خلفية واضحة وشبه شفافة (ضع صورتك باسم photo.jpg في نفس المجلد) -->
+  <div class="bg-photo" aria-hidden="true"></div>
+
+  <!-- كرات ضوئية خلفية تعزز تأثير iOS Liquid Glass -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <!-- طبقة الفقاعات الزجاجية والعناصر الطافية -->
+  <div id="floatingSpace" aria-hidden="true"></div>
+
+  <!-- كانفاس الاحتفال -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- عنصر الصوت -->
+  <audio id="bgMusic" loop autoplay preload="auto">
+    <!-- ضع ملف الأغنية باسم song.mp3 داخل نفس المجلد، أو عدّل الاسم هنا -->
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- زر تشغيل وإيقاف الصوت بنمط iOS Pill -->
+  <button
+    type="button"
+    id="audioToggleBtn"
+    class="audio-btn"
+    aria-label="تشغيل أو إيقاف الصوت"
+    aria-pressed="false"
+  >
+    <svg id="audioIconOn" class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="audioIconOff" class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <span id="audioLabel">الصوت</span>
+  </button>
+
+  <!-- إشعار شفاف -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- الهيدر -->
+  <header class="site-header">
+    <div class="header-pill">🤝 مساحة تقدير لرفيق الدرب</div>
+    <h1 class="site-title">لأجدع صاحب في الدنيا</h1>
+    <div class="title-divider" aria-hidden="true">
+      <span class="line"></span>
+      <span>✨</span>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- 0) شاشة الأسئلة التفاعلية بين الصحاب         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="quizScreen" class="quiz-screen" aria-label="سؤال لطيف قبل الدخول">
+      <div id="quizCard" class="glass-card quiz-card">
+        <div id="quizStepPill" class="quiz-step-pill">سؤال صحاب 1 من 2 🤝</div>
+        <div id="quizEmblem" class="lock-emblem" aria-hidden="true">😎</div>
+        <h2 id="quizQuestion" class="quiz-question"></h2>
+        <div class="quiz-actions">
+          <button type="button" id="quizYesBtn" class="ios-primary-btn quiz-yes-btn"></button>
+          <button type="button" id="quizNoBtn" class="ios-primary-btn quiz-no-btn"></button>
+        </div>
+        <p id="quizTease" class="quiz-tease" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- 1) شاشة القفل بنمط iOS                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="lockScreen" class="lock-screen is-hidden" aria-label="شاشة القفل">
+      <div id="lockCard" class="glass-card lock-card">
+        <div class="lock-emblem" aria-hidden="true">🔐</div>
+        <h2 class="lock-welcome-title">نوّرت يا أخويا</h2>
+        <p class="lock-welcome-text">
+          عملتلك الصفحة دي عشان أقولك كام كلمة من القلب على قدّ الصحوبية والجدعنة اللي بينّا..
+          اكتب الباسورد وادخل يا صاحبي ✨
+        </p>
+
+        <form id="passwordForm" class="password-form" novalidate>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="passwordInput"
+              class="password-input"
+              placeholder="اكتب الباسورد هنا..."
+              autocomplete="off"
+              aria-label="كلمة السر"
+            />
+            <button
+              type="button"
+              id="togglePasswordBtn"
+              class="toggle-eye"
+              aria-label="إظهار أو إخفاء كلمة السر"
+            >
+              <svg id="eyeOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg id="eyeClosed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+
+          <button type="submit" id="enterBtn" class="ios-primary-btn enter-btn">
+            <span>ادخل يا صاحبي</span>
+            <span aria-hidden="true">🤝</span>
+          </button>
+
+          <p id="errorMsg" class="error-msg" role="alert"></p>
+        </form>
+
+        <button type="button" id="hintToggleBtn" class="hint-toggle">تلميح صغير؟</button>
+        <div id="hintBox" class="hint-box">
+          4 أرقام مميزة بينّا يا صاحبي 🤝
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- 2) الصفحة الداخلية (رسالة إلى الصاحب)       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="loveContent" class="love-content" aria-label="رسالة تقدير إلى صاحبي">
+      <div class="section-stack">
+
+        <article class="glass-card hero-letter">
+          <div class="hero-badge" id="heroBadge"></div>
+          <h2 id="heroTitle"></h2>
+          <div class="letter-paragraphs" id="letterParagraphs"></div>
+          <div class="signature-wrap" id="heroSignature"></div>
+        </article>
+
+        <h2 class="section-heading">ليه إنت مش مجرد صاحب عادي؟</h2>
+        <div class="cards-grid" id="reasonsGrid"></div>
+
+        <article class="glass-card promises-card">
+          <h3 id="promisesTitle"></h3>
+          <ul class="promise-list" id="promisesList"></ul>
+        </article>
+
+        <article class="glass-card interactive-card">
+          <h3 class="section-heading" style="margin-top:0; margin-bottom:16px;">كلمة للذكرى بينّا</h3>
+          <div id="loveNoteDisplay" class="love-note-display"></div>
+          <div class="action-row">
+            <button type="button" id="newNoteBtn" class="ios-primary-btn enter-btn" style="height:48px; font-size:0.98rem;">
+              <span>كلمة تانية ليك</span>
+              <span aria-hidden="true">✨</span>
+            </button>
+            <button type="button" id="celebrateBtn" class="secondary-btn">
+              <span>تحية للرجولة</span>
+              <span aria-hidden="true">🔥</span>
+            </button>
+          </div>
+        </article>
+
+        <footer class="site-footer">
+          <p id="footerText"></p>
+          <button type="button" id="relockBtn" class="relock-btn">🔒 ارجع لشاشة القفل</button>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
